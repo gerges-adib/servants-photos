@@ -41,6 +41,48 @@ button:disabled{opacity:.6}
 <div class="wrap">
   <h1>صور الخدام</h1>
   <p class="sub">اكتب اسمك بالكامل وارفع صورتك. الصورة بتروح لوحدها للفولدر والشيت.</p>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B58">
+<title>صور الخدام</title>
+<style>
+:root{--paper:#F6F4EF;--card:#fff;--ink:#1A241F;--muted:#6E7B73;--line:#E6E1D5;--green:#1E6B58;--danger:#A33A2E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.6;padding:16px 14px 40px}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-size:22px;margin:6px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(26,36,31,.05),0 10px 30px rgba(26,36,31,.06)}
+label{display:block;margin:0 0 14px;font-size:14px;font-weight:600;color:#33413A}
+label span{font-weight:400;color:var(--muted);font-size:12.5px}
+input[type=text],input[type=tel],textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7;font-family:inherit;font-size:16px;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid #BBD8CC;border-color:var(--green)}
+textarea{resize:vertical}
+.pick{display:block;border:1.5px dashed #C9C2B2;border-radius:14px;padding:18px 12px;text-align:center;background:#FBFAF7;cursor:pointer}
+.pick b{display:block;font-size:15px;color:var(--green)}
+.pick small{color:var(--muted);font-size:12.5px}
+.pick input{display:none}
+#prev{margin-top:10px;text-align:center}
+#prev img{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)}
+button{width:100%;margin-top:6px;padding:15px;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:17px;font-weight:700;font-family:inherit}
+button:disabled{opacity:.6}
+.msg{margin-top:12px;padding:11px 12px;border-radius:12px;background:#FBE9E5;color:var(--danger);font-size:14px;display:none}
+.msg.on{display:block}
+.ok{text-align:center;padding:26px 16px}
+.ok .tick{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;background:#E4F0EA;color:var(--green);font-size:40px;line-height:74px;font-weight:700}
+.ok h2{font-size:22px;margin:0 0 6px}
+.ok p{color:var(--muted);margin:0 0 18px;font-size:15px}
+.ok .again{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>صور الخدام</h1>
+  <p class="sub">اكتب اسمك بالكامل وارفع صورتك. الصورة بتروح لوحدها للفولدر والشيت.</p>
 
   <div class="card" id="wrap-form">
     <form id="f" novalidate>
@@ -80,7 +122,7 @@ button:disabled{opacity:.6}
 </div>
 
 <script>
-var API = "API_URL_HERE";
+var API = "https://servants-photos.onrender.com/submit";
 var $ = function (id) { return document.getElementById(id); };
 var busy = false;
 
