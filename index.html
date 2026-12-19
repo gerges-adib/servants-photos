@@ -16,8 +16,11 @@ h1{font-size:22px;margin:6px 0 4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(26,36,31,.05),0 10px 30px rgba(26,36,31,.06)}
 label{display:block;margin:0 0 14px;font-size:14px;font-weight:600;color:#33413A}
 label span{font-weight:400;color:var(--muted);font-size:12.5px}
-select{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7;font-family:inherit;font-size:16px;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E7B73' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
-select:focus{outline:2px solid #BBD8CC;border-color:var(--green)}
+select,input[type=text]{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7;font-family:inherit;font-size:16px;color:var(--ink);appearance:none}
+select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E7B73' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
+select:focus,input[type=text]:focus{outline:2px solid #BBD8CC;border-color:var(--green)}
+.hint{display:none;margin:-4px 0 14px;padding:10px 12px;border-radius:12px;background:#EEF5F1;color:#2C5B4C;font-size:13px}
+.hint.on{display:block}
 .pick{display:block;border:1.5px dashed #C9C2B2;border-radius:14px;padding:18px 12px;text-align:center;background:#FBFAF7;cursor:pointer}
 .pick b{display:block;font-size:15px;color:var(--green)}
 .pick small{color:var(--muted);font-size:12.5px}
@@ -39,13 +42,14 @@ button:disabled{opacity:.6}
 <body>
 <div class="wrap">
   <h1>صور الخدام</h1>
-  <p class="sub">اختار اسمك من اللستة وارفع صورتك.</p>
+  <p class="sub">اختار اسمك، ارفع صورتك، ولو عايز اكتب ملاحظة قصيرة.</p>
 
   <div class="card" id="wrap-form">
     <form id="f" novalidate>
       <label>الاسم <span>(اختار اسمك من اللستة)</span>
         <select id="name"><option value="">بنجهّز اللستة…</option></select>
       </label>
+      <div class="hint" id="hint">الاسم ده عنده صورة بالفعل. تقدر تكتب ملاحظة، وتغيير الصورة بيتم من الشيت.</div>
       <label>الصورة <span>(من الكاميرا أو من المعرض)</span>
         <span class="pick">
           <b>اضغط لاختيار الصورة</b>
@@ -54,6 +58,9 @@ button:disabled{opacity:.6}
         </span>
       </label>
       <div id="prev"></div>
+      <label>ملاحظة <span>(اختياري، لحد 300 حرف)</span>
+        <input id="note" type="text" maxlength="300" placeholder="كلمة أو سطر قصير">
+      </label>
       <button id="go" type="submit" disabled>إرسال</button>
       <div class="msg" id="msg"></div>
     </form>
@@ -62,7 +69,7 @@ button:disabled{opacity:.6}
   <div class="card ok" id="wrap-ok" hidden>
     <div class="tick">✓</div>
     <h2>تم</h2>
-    <p>صورة <b id="ok-name"></b> وصلت، ورقمه في الشيت <b id="ok-no"></b>.</p>
+    <p id="ok-line"></p>
     <button class="again" id="again" type="button">تسجيل حد تاني</button>
   </div>
 
@@ -74,15 +81,22 @@ var API = '/submit';
 var NAMES_API = '/names';
 var $ = function (id) { return document.getElementById(id); };
 var busy = false;
+var list = [];
 
-function fillNames(list) {
+function pick(name) {
+  for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
+  return null;
+}
+
+function fillNames(items) {
+  list = items || [];
   var sel = $('name');
   sel.innerHTML = '';
   var first = document.createElement('option');
   first.value = '';
   first.textContent = 'اختار اسمك';
   sel.appendChild(first);
-  (list || []).forEach(function (item) {
+  list.forEach(function (item) {
     var o = document.createElement('option');
     o.value = item.name;
     o.textContent = item.done ? item.name + ' — تم' : item.name;
@@ -93,8 +107,11 @@ function fillNames(list) {
 }
 
 function sync() {
-  var ready = !!$('name').value && !busy;
-  $('go').disabled = !ready;
+  var it = pick($('name').value);
+  var hasPhoto = !!(it && it.done);
+  $('go').disabled = !it || busy;
+  $('go').textContent = hasPhoto ? 'حفظ الملاحظة' : 'إرسال';
+  $('hint').className = hasPhoto ? 'hint on' : 'hint';
 }
 
 $('name').addEventListener('change', sync);
@@ -118,9 +135,9 @@ $('again').addEventListener('click', function () {
   $('prev').innerHTML = '';
   hideMsg();
   busy = false;
-  $('go').textContent = 'إرسال';
   sync();
   window.scrollTo(0, 0);
+  loadNames();
 });
 
 $('f').addEventListener('submit', function (ev) {
@@ -128,44 +145,56 @@ $('f').addEventListener('submit', function (ev) {
   if (busy) return;
   hideMsg();
 
-  var name = $('name').value;
-  if (!name) { showMsg('اختار اسمك من اللستة'); return; }
+  var it = pick($('name').value);
+  if (!it) { showMsg('اختار اسمك من اللستة'); return; }
 
   var file = $('photo').files && $('photo').files[0];
-  if (!file) { showMsg('اختار صورة الأول'); return; }
-  if (file.size > 10 * 1024 * 1024) { showMsg('الصورة كبيرة أوي (أكتر من 10 ميجا). جرّب صورة تانية.'); return; }
+  var note = $('note').value.replace(/\s+/g, ' ').trim().slice(0, 300);
+
+  if (it.done && file) { showMsg('الصورة موجودة بالفعل. لو محتاج تغيّرها، غيّرها من الشيت.'); return; }
+  if (!it.done && !file) { showMsg('اختار صورة الأول'); return; }
+  if (it.done && !note) { showMsg('اكتب الملاحظة الأول'); return; }
+  if (file && file.size > 10 * 1024 * 1024) { showMsg('الصورة كبيرة أوي (أكتر من 10 ميجا). جرّب صورة تانية.'); return; }
 
   busy = true;
   $('go').disabled = true;
-  $('go').textContent = 'بنجهّز الصورة…';
+  $('go').textContent = 'بنجهّز…';
+
+  var onOk = function (res) {
+    if (!res || !res.ok) { busy = false; sync(); showMsg((res && res.error) || 'الرفع مش تم'); return; }
+    busy = false;
+    var line;
+    if (res.photoChanged) line = 'صورة ' + '<b>' + res.name + '</b>' + ' وصلت، ورقمه في الشيت ' + '<b>' + res.no + '</b>.';
+    else line = 'ملاحظة ' + '<b>' + res.name + '</b>' + ' اتحفظت في الشيت.';
+    $('ok-line').innerHTML = line;
+    $('wrap-form').hidden = true;
+    $('wrap-ok').hidden = false;
+    window.scrollTo(0, 0);
+  };
+  var onFail = function (err) {
+    busy = false; sync();
+    showMsg((err && err.message) ? err.message : 'حصلت مشكلة، جرّب تاني');
+  };
+  var send = function (payload) {
+    $('go').textContent = 'بنحفظ…';
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(onOk).catch(onFail);
+  };
+
+  if (!file) { send({ name: it.name, note: note }); return; }
 
   var reader = new FileReader();
   reader.onerror = function () {
-    busy = false; $('go').textContent = 'إرسال'; sync();
+    busy = false; sync();
     showMsg('مقدرتش أقرا الصورة، جرّب تاني');
   };
   reader.onload = function () {
     var data = String(reader.result);
     var mime = (data.match(/^data:([^;]+);/) || [])[1] || file.type || 'image/jpeg';
-    var b64 = data.split(',')[1];
-    $('go').textContent = 'بنسجّل…';
-    fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ name: name, mimeType: mime, dataBase64: b64 })
-    }).then(function (r) { return r.json(); }).then(function (res) {
-      if (!res || !res.ok) throw new Error((res && res.error) || 'الرفع مش تم');
-      busy = false;
-      $('go').textContent = 'إرسال';
-      $('wrap-form').hidden = true;
-      $('wrap-ok').hidden = false;
-      $('ok-name').textContent = res.name;
-      $('ok-no').textContent = res.no;
-      window.scrollTo(0, 0);
-    }).catch(function (err) {
-      busy = false; $('go').textContent = 'إرسال'; sync();
-      showMsg((err && err.message) ? err.message : 'حصلت مشكلة، جرّب تاني');
-    });
+    send({ name: it.name, note: note, mimeType: mime, dataBase64: data.split(',')[1] });
   };
   reader.readAsDataURL(file);
 });
@@ -187,7 +216,6 @@ function loadNames() {
     });
 }
 
-$('again').addEventListener('click', loadNames);
 loadNames();
 </script>
 </body>
