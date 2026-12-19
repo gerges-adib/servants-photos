@@ -37,7 +37,8 @@ const server = http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
-  if (req.method === 'GET' && (req.url === '/' || req.url === '/index.html')) {
+  // every GET that is not the names API serves the form, whatever the query string
+  if (req.method === 'GET') {
     fs.readFile(path.join(__dirname, 'index.html'), (err, buf) => {
       if (err) { res.writeHead(500); return res.end('missing page'); }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -56,11 +57,6 @@ const server = http.createServer((req, res) => {
       res.end(r.text || JSON.stringify({ ok: false, error: 'empty upstream' }));
     });
     return;
-  }
-
-  if (req.method === 'GET') {
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('ok');
   }
 
   if (req.method !== 'POST' || req.url.indexOf('/submit') !== 0) {
