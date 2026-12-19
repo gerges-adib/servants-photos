@@ -1,8 +1,6 @@
 const http = require('http');
 const https = require('https');
 const fs = require('fs');
-const https = require('https');
-const fs = require('fs');
 const path = require('path');
 
 const WEBHOOK = process.env.WEBHOOK_URL || '';
