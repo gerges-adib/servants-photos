@@ -1,0 +1,12 @@
+{
+  "name": "servants-photos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "servants photos upload form",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
