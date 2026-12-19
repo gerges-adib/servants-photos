@@ -1,6 +1,8 @@
 const http = require('http');
 const https = require('https');
 const fs = require('fs');
+const https = require('https');
+const fs = require('fs');
 const path = require('path');
 
 const WEBHOOK = process.env.WEBHOOK_URL || '';
@@ -41,7 +43,7 @@ const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
   if (req.method === 'GET' && (req.url === '/' || req.url === '/index.html')) {
-    const file = path.join(__dirname, 'public', 'index.html');
+    const file = path.join(__dirname, 'index.html');
     fs.readFile(file, (err, buf) => {
       if (err) { res.writeHead(500); return res.end('missing page'); }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
