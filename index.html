@@ -16,9 +16,8 @@ h1{font-size:22px;margin:6px 0 4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(26,36,31,.05),0 10px 30px rgba(26,36,31,.06)}
 label{display:block;margin:0 0 14px;font-size:14px;font-weight:600;color:#33413A}
 label span{font-weight:400;color:var(--muted);font-size:12.5px}
-input[type=text],input[type=tel],textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7;font-family:inherit;font-size:16px;color:var(--ink)}
-input:focus,textarea:focus{outline:2px solid #BBD8CC;border-color:var(--green)}
-textarea{resize:vertical}
+select{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7;font-family:inherit;font-size:16px;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E7B73' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
+select:focus{outline:2px solid #BBD8CC;border-color:var(--green)}
 .pick{display:block;border:1.5px dashed #C9C2B2;border-radius:14px;padding:18px 12px;text-align:center;background:#FBFAF7;cursor:pointer}
 .pick b{display:block;font-size:15px;color:var(--green)}
 .pick small{color:var(--muted);font-size:12.5px}
@@ -40,73 +39,22 @@ button:disabled{opacity:.6}
 <body>
 <div class="wrap">
   <h1>صور الخدام</h1>
-  <p class="sub">اكتب اسمك بالكامل وارفع صورتك. الصورة بتروح لوحدها للفولدر والشيت.</p>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E6B58">
-<title>صور الخدام</title>
-<style>
-:root{--paper:#F6F4EF;--card:#fff;--ink:#1A241F;--muted:#6E7B73;--line:#E6E1D5;--green:#1E6B58;--danger:#A33A2E}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.6;padding:16px 14px 40px}
-.wrap{max-width:520px;margin:0 auto}
-h1{font-size:22px;margin:6px 0 4px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(26,36,31,.05),0 10px 30px rgba(26,36,31,.06)}
-label{display:block;margin:0 0 14px;font-size:14px;font-weight:600;color:#33413A}
-label span{font-weight:400;color:var(--muted);font-size:12.5px}
-input[type=text],input[type=tel],textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7;font-family:inherit;font-size:16px;color:var(--ink)}
-input:focus,textarea:focus{outline:2px solid #BBD8CC;border-color:var(--green)}
-textarea{resize:vertical}
-.pick{display:block;border:1.5px dashed #C9C2B2;border-radius:14px;padding:18px 12px;text-align:center;background:#FBFAF7;cursor:pointer}
-.pick b{display:block;font-size:15px;color:var(--green)}
-.pick small{color:var(--muted);font-size:12.5px}
-.pick input{display:none}
-#prev{margin-top:10px;text-align:center}
-#prev img{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)}
-button{width:100%;margin-top:6px;padding:15px;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:17px;font-weight:700;font-family:inherit}
-button:disabled{opacity:.6}
-.msg{margin-top:12px;padding:11px 12px;border-radius:12px;background:#FBE9E5;color:var(--danger);font-size:14px;display:none}
-.msg.on{display:block}
-.ok{text-align:center;padding:26px 16px}
-.ok .tick{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;background:#E4F0EA;color:var(--green);font-size:40px;line-height:74px;font-weight:700}
-.ok h2{font-size:22px;margin:0 0 6px}
-.ok p{color:var(--muted);margin:0 0 18px;font-size:15px}
-.ok .again{background:#fff;color:var(--green);border:1.5px solid var(--green)}
-.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>صور الخدام</h1>
-  <p class="sub">اكتب اسمك بالكامل وارفع صورتك. الصورة بتروح لوحدها للفولدر والشيت.</p>
+  <p class="sub">اختار اسمك من اللستة وارفع صورتك.</p>
 
   <div class="card" id="wrap-form">
     <form id="f" novalidate>
-      <label>الاسم بالكامل <span>(زي ما هو في الشيت)</span>
-        <input id="name" type="text" autocomplete="name" placeholder="مثال: مينا فيكتور اندراوس">
-      </label>
-      <label>الخدمة أو الدور <span>(اختياري)</span>
-        <input id="role" type="text" placeholder="مثال: خادم ابتدائي">
-      </label>
-      <label>رقم الموبايل <span>(اختياري)</span>
-        <input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+      <label>الاسم <span>(اختار اسمك من اللستة)</span>
+        <select id="name"><option value="">بنجهّز اللستة…</option></select>
       </label>
       <label>الصورة <span>(من الكاميرا أو من المعرض)</span>
         <span class="pick">
           <b>اضغط لاختيار الصورة</b>
-          <small>صورة واضحة للوجه، مش لازم تكون صغيرة</small>
+          <small>صورة واضحة للوجه</small>
           <input id="photo" type="file" accept="image/*">
         </span>
       </label>
       <div id="prev"></div>
-      <label>ملاحظات <span>(اختياري)</span>
-        <textarea id="notes" rows="2"></textarea>
-      </label>
-      <button id="go" type="submit">إرسال</button>
+      <button id="go" type="submit" disabled>إرسال</button>
       <div class="msg" id="msg"></div>
     </form>
   </div>
@@ -122,9 +70,34 @@ button:disabled{opacity:.6}
 </div>
 
 <script>
-var API = "https://servants-photos.onrender.com/submit";
+var API = '/submit';
+var NAMES_API = '/names';
 var $ = function (id) { return document.getElementById(id); };
 var busy = false;
+
+function fillNames(list) {
+  var sel = $('name');
+  sel.innerHTML = '';
+  var first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'اختار اسمك';
+  sel.appendChild(first);
+  (list || []).forEach(function (item) {
+    var o = document.createElement('option');
+    o.value = item.name;
+    o.textContent = item.done ? item.name + ' — تم' : item.name;
+    sel.appendChild(o);
+  });
+  sel.disabled = false;
+  sync();
+}
+
+function sync() {
+  var ready = !!$('name').value && !busy;
+  $('go').disabled = !ready;
+}
+
+$('name').addEventListener('change', sync);
 
 $('photo').addEventListener('change', function () {
   var f = this.files && this.files[0];
@@ -145,8 +118,8 @@ $('again').addEventListener('click', function () {
   $('prev').innerHTML = '';
   hideMsg();
   busy = false;
-  $('go').disabled = false;
   $('go').textContent = 'إرسال';
+  sync();
   window.scrollTo(0, 0);
 });
 
@@ -155,8 +128,8 @@ $('f').addEventListener('submit', function (ev) {
   if (busy) return;
   hideMsg();
 
-  var name = $('name').value.replace(/\s+/g, ' ').trim();
-  if (name.length < 3) { showMsg('اكتب الاسم بالكامل'); $('name').focus(); return; }
+  var name = $('name').value;
+  if (!name) { showMsg('اختار اسمك من اللستة'); return; }
 
   var file = $('photo').files && $('photo').files[0];
   if (!file) { showMsg('اختار صورة الأول'); return; }
@@ -168,7 +141,7 @@ $('f').addEventListener('submit', function (ev) {
 
   var reader = new FileReader();
   reader.onerror = function () {
-    busy = false; $('go').disabled = false; $('go').textContent = 'إرسال';
+    busy = false; $('go').textContent = 'إرسال'; sync();
     showMsg('مقدرتش أقرا الصورة، جرّب تاني');
   };
   reader.onload = function () {
@@ -176,32 +149,46 @@ $('f').addEventListener('submit', function (ev) {
     var mime = (data.match(/^data:([^;]+);/) || [])[1] || file.type || 'image/jpeg';
     var b64 = data.split(',')[1];
     $('go').textContent = 'بنسجّل…';
-    var payload = {
-      name: name,
-      role: $('role').value.trim(),
-      phone: $('phone').value.trim(),
-      notes: $('notes').value.trim(),
-      mimeType: mime,
-      dataBase64: b64
-    };
     fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ name: name, mimeType: mime, dataBase64: b64 })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!res || !res.ok) throw new Error((res && res.error) || 'الرفع مش تم');
+      busy = false;
+      $('go').textContent = 'إرسال';
       $('wrap-form').hidden = true;
       $('wrap-ok').hidden = false;
       $('ok-name').textContent = res.name;
       $('ok-no').textContent = res.no;
       window.scrollTo(0, 0);
     }).catch(function (err) {
-      busy = false; $('go').disabled = false; $('go').textContent = 'إرسال';
+      busy = false; $('go').textContent = 'إرسال'; sync();
       showMsg((err && err.message) ? err.message : 'حصلت مشكلة، جرّب تاني');
     });
   };
   reader.readAsDataURL(file);
 });
+
+function loadNames() {
+  var sel = $('name');
+  sel.disabled = true;
+  sel.innerHTML = '<option value="">بنجهّز اللستة…</option>';
+  fetch(NAMES_API + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || !res.ok || !res.names || !res.names.length) throw new Error('اللستة مش جاهزة');
+      fillNames(res.names);
+    })
+    .catch(function () {
+      sel.innerHTML = '<option value="">اللستة مش راضية تيجي</option>';
+      sel.disabled = false;
+      showMsg('مقدرناش نجيب الأسماء. اقفل الصفحة وافتحها تاني.');
+    });
+}
+
+$('again').addEventListener('click', loadNames);
+loadNames();
 </script>
 </body>
 </html>
