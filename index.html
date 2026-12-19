@@ -21,6 +21,9 @@ select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http:
 select:focus,input[type=text]:focus{outline:2px solid #BBD8CC;border-color:var(--green)}
 .hint{display:none;margin:-4px 0 14px;padding:10px 12px;border-radius:12px;background:#EEF5F1;color:#2C5B4C;font-size:13px}
 .hint.on{display:block}
+.lbl{display:block;margin:0 0 14px;font-size:14px;font-weight:600;color:#33413A}
+.lbl span{font-weight:400;color:var(--muted);font-size:12.5px}
+.field{margin:0 0 14px}
 .pick{display:block;border:1.5px dashed #C9C2B2;border-radius:14px;padding:18px 12px;text-align:center;background:#FBFAF7;cursor:pointer}
 .pick b{display:block;font-size:15px;color:var(--green)}
 .pick small{color:var(--muted);font-size:12.5px}
@@ -50,13 +53,14 @@ button:disabled{opacity:.6}
         <select id="name"><option value="">بنجهّز اللستة…</option></select>
       </label>
       <div class="hint" id="hint">الاسم ده عنده صورة بالفعل. تقدر تكتب ملاحظة، وتغيير الصورة بيتم من الشيت.</div>
-      <label>الصورة <span>(من الكاميرا أو من المعرض)</span>
-        <span class="pick" id="pick">
+      <div class="field">
+        <div class="lbl">الصورة <span>(من الكاميرا أو من المعرض)</span></div>
+        <label class="pick" for="photo">
           <b>اضغط لاختيار الصورة</b>
           <small>صورة واضحة للوجه</small>
           <input id="photo" type="file" accept="image/*">
-        </span>
-      </label>
+        </label>
+      </div>
       <div id="prev"></div>
       <label>ملاحظة <span>(اختياري، لحد 300 حرف)</span>
         <input id="note" type="text" maxlength="300" placeholder="كلمة أو سطر قصير">
@@ -115,11 +119,6 @@ function sync() {
 }
 
 $('name').addEventListener('change', sync);
-
-$('pick').addEventListener('click', function (ev) {
-  if (ev.target && ev.target.id === 'photo') return;
-  $('photo').click();
-});
 
 $('photo').addEventListener('change', function () {
   var f = this.files && this.files[0];
