@@ -37,15 +37,6 @@ const server = http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
-  // every GET that is not the names API serves the form, whatever the query string
-  if (req.method === 'GET') {
-    fs.readFile(path.join(__dirname, 'index.html'), (err, buf) => {
-      if (err) { res.writeHead(500); return res.end('missing page'); }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end(buf);
-    });
-    return;
-  }
 
   if (req.method === 'GET' && req.url.indexOf('/names') === 0) {
     if (!WEBHOOK) {
@@ -58,6 +49,17 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+
+  // every GET that is not the names API serves the form, whatever the query string
+  if (req.method === 'GET') {
+    fs.readFile(path.join(__dirname, 'index.html'), (err, buf) => {
+      if (err) { res.writeHead(500); return res.end('missing page'); }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(buf);
+    });
+    return;
+  }
+
 
   if (req.method !== 'POST' || req.url.indexOf('/submit') !== 0) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
